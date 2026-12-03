@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="228 student newsrooms, armed with AI, had 45 minutes to turn India's Time Use Survey into a data poster. Making it was easy. Choosing what to make, and getting everyone to show up, was not.">
+<title>The Stories Nobody Told — 228 AI-era newsrooms, 45 minutes each</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Ccircle%20cx='16'%20cy='16'%20r='14'%20fill='%23f6f1e7'%20stroke='%23d2401f'%20stroke-width='3'/%3E%3Cpath%20d='M16%2016V6A10%2010%200%200%201%2025%2020Z'%20fill='%23d2401f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..900,50&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+/* Design: an Indian newsroom proof desk — newsprint paper, sindoor-red editor's pencil, a 45-minute clock as the spine.
+   Layout borrows The Pudding's essay rhythm: narrow prose, full-bleed figures, sticky scrollytelling, guess-then-reveal games. */
+:root {
+  color-scheme: light;
+  --paper: light-dark(#f6f1e7, #15140f);
+  --card: light-dark(#fffdf7, #201e18);
+  --ink: light-dark(#1b1a17, #f1ebdc);
+  --muted: light-dark(#5e5848, #b6ad98);
+  --rule: light-dark(#d8ceb8, #3b372d);
+  --red: light-dark(#c2361a, #ff7a5c);
+  --red-soft: light-dark(#f7d9cf, #4a2219);
+  --gold: light-dark(#7f5600, #f2c14e);
+  --blue: light-dark(#2f43a3, #8ea2ff);
+  --green: light-dark(#2f6b3a, #7fcf8c);
+  --th-second-shift: light-dark(#c2361a, #ff7a5c);
+  --th-commute: light-dark(#2f43a3, #8ea2ff);
+  --th-free-time: light-dark(#0f7a6f, #4fd1c0);
+  --th-childhood: light-dark(#7f5600, #f2c14e);
+  --th-elders: light-dark(#86338a, #e08ae3);
+  --th-uncounted: light-dark(#3f6f1f, #9bd46a);
+  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --body: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+:root.dark { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 clamp(18px, 1.15vw + 12px, 21px)/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-color: var(--red); text-underline-offset: 3px; }
+a:hover { color: var(--red); }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-variation-settings: "SOFT" 50; line-height: 1.05; text-wrap: balance; margin: 0 0 .4em; }
+h2 { font-size: clamp(34px, 4.4vw, 58px); font-weight: 800; letter-spacing: -.02em; }
+h3 { font-size: clamp(22px, 2vw, 28px); font-weight: 700; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+.mono, .kicker, .label { font-family: var(--mono); }
+.kicker { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); font-weight: 600; display: block; margin-bottom: 14px; }
+.prose { max-width: 680px; margin-inline: auto; padding-inline: 20px; }
+.wide { max-width: 1160px; margin-inline: auto; padding-inline: 20px; }
+section { padding-block: clamp(56px, 9vw, 120px); border-top: 1px solid var(--rule); }
+.lede::first-letter { font-family: var(--display); font-weight: 900; float: left; font-size: 4.2em; line-height: .82; padding: .06em .1em 0 0; color: var(--red); }
+strong { font-weight: 700; }
+.hl { background: linear-gradient(transparent 58%, var(--red-soft) 58%); padding-inline: 2px; }
+blockquote { margin: 1.4em 0; padding: 4px 0 4px 22px; border-left: 4px solid var(--red); font-style: italic; font-size: 1.06em; }
+blockquote cite { display: block; font: 400 13px/1.4 var(--mono); font-style: normal; color: var(--muted); margin-top: 8px; }
+.note { font: 400 13px/1.55 var(--mono); color: var(--muted); }
+figure { margin: 2em 0; }
+figcaption { font: 400 13px/1.5 var(--mono); color: var(--muted); margin-top: 10px; }
+
+/* masthead */
+.masthead { position: sticky; top: 0; z-index: 20; background: color-mix(in oklab, var(--paper) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+.masthead .wide { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 48px; font: 600 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.masthead a { text-decoration: none; }
+.masthead nav { display: flex; gap: 18px; }
+.masthead nav a { color: var(--muted); }
+.masthead nav a:hover { color: var(--red); }
+@media (width < 760px) { .masthead nav { display: none; } }
+.icon-btn { background: none; border: 1px solid var(--rule); border-radius: 999px; width: 34px; height: 34px; display: grid; place-items: center; }
+
+/* hero */
+.hero { padding-block: clamp(40px, 7vw, 90px) 40px; border: 0; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+@media (width < 860px) { .hero-grid { grid-template-columns: 1fr; } }
+.hero h1 { font-size: clamp(52px, 8.4vw, 118px); font-weight: 900; letter-spacing: -.035em; line-height: .92; margin-bottom: .3em; }
+.hero h1 em { margin-right: .12em; font-style: italic; font-weight: 500; color: var(--red); }
+.dek { font-size: clamp(20px, 1.6vw + 10px, 26px); line-height: 1.45; color: var(--muted); max-width: 36ch; }
+.dek b { color: var(--ink); }
+.byline { font: 400 13px/1.6 var(--mono); color: var(--muted); margin-top: 22px; }
+.mosaic { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; transform: rotate(-3deg); }
+.mosaic img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 2px; box-shadow: 0 1px 3px #0003; opacity: 0; animation: drop .6s ease-out forwards; animation-delay: calc(var(--i) * 35ms); }
+@keyframes drop { from { opacity: 0; transform: translateY(-14px) scale(.96); } to { opacity: 1; transform: none; } }
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 46px; border-block: 2px solid var(--ink); }
+.stats-row div { padding: 16px 14px; border-left: 1px solid var(--rule); }
+.stats-row div:first-child { border-left: 0; }
+.stats-row b { display: block; font: 800 clamp(30px, 4vw, 50px)/1 var(--display); }
+.stats-row span { font: 400 12px/1.4 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+@media (width < 600px) { .stats-row { grid-template-columns: repeat(2, 1fr); } .stats-row div:nth-child(3) { border-left: 0; } }
+
+/* game clock */
+.clock { margin: 2em 0 1em; }
+.clock-bar { display: grid; grid-template-columns: 15fr 30fr 1fr; height: 56px; border: 2px solid var(--ink); font: 600 13px/1.2 var(--mono); }
+.clock-bar > div { padding: 8px 10px; display: flex; flex-direction: column; justify-content: center; }
+.clock-bar .p1 { background: var(--card); }
+.clock-bar .p2 { background: var(--red-soft); border-left: 2px dashed var(--ink); }
+.clock-bar .p3 { background: var(--ink); }
+.clock-ticks { display: grid; grid-template-columns: 15fr 30fr 1fr; font: 400 12px var(--mono); color: var(--muted); margin-top: 4px; }
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 1.6em 0; }
+@media (width < 640px) { .roles { grid-template-columns: 1fr; } }
+.role { background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--ink); padding: 16px; font-size: 16px; line-height: 1.45; }
+.role i { font-size: 22px; color: var(--red); }
+.role b { display: block; font: 700 19px/1.2 var(--display); margin: 6px 0; }
+.themes { display: flex; flex-wrap: wrap; gap: 8px; margin: 1em 0; padding: 0; list-style: none; }
+.themes li { font: 600 12px/1 var(--mono); padding: 8px 10px; border-radius: 999px; border: 1.5px solid var(--c); color: var(--c); }
+
+/* scrollytelling */
+.scrolly { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 36px; max-width: 1240px; margin: 2em auto 0; padding-inline: 20px; }
+.scrolly .graphic { position: sticky; top: 64px; height: calc(100vh - 84px); display: flex; flex-direction: column; }
+.scrolly .steps { padding-block: 10vh 40vh; }
+.step { min-height: 72vh; display: flex; align-items: center; }
+.step > div { background: var(--card); border: 1px solid var(--rule); padding: 20px 22px; font-size: 17px; line-height: 1.55; box-shadow: 0 6px 24px #0000000f; transition: color .3s, border-color .3s; color: var(--muted); }
+.step.active > div { color: var(--ink); border-color: var(--ink); }
+.step h3 { font-size: 22px; }
+@media (width < 860px) {
+  .scrolly { grid-template-columns: 1fr; }
+  .scrolly .graphic { grid-row: 1; height: 54vh; top: 52px; z-index: 1; }
+  .scrolly .steps { grid-row: 2; position: relative; z-index: 2; padding-top: 0; margin-top: -30vh; }
+  .step { min-height: 100vh; align-items: flex-end; padding-bottom: 3vh; }
+  .step > div { opacity: 1; font-size: 15.5px; padding: 14px 16px; max-height: 36vh; overflow: auto; }
+  .step > div p { margin-bottom: .5em; }
+  .step h3 { font-size: 19px; }
+}
+.chart-head { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font: 400 12px/1.3 var(--mono); color: var(--muted); margin-bottom: 8px; }
+.chart-head select, .seg button { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; font: 600 12px var(--mono); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; display: inline-block; border-radius: 2px; }
+.canvas-wrap { position: relative; flex: 1; min-height: 0; }
+.canvas-wrap canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+.tip { position: fixed; z-index: 40; pointer-events: none; background: var(--ink); color: var(--paper); font: 400 13px/1.45 var(--mono); padding: 10px 12px; border-radius: 6px; max-width: 300px; opacity: 0; transition: opacity .12s; }
+.tip.on { opacity: 1; }
+.tip b { color: var(--paper); }
+.tip img { width: 84px; float: right; margin: 0 0 6px 10px; border-radius: 2px; }
+
+/* bars */
+.bars { display: grid; gap: 10px; margin: 1.5em 0; }
+.bar-row { display: grid; grid-template-columns: minmax(120px, 34%) 1fr 56px; gap: 12px; align-items: center; font-size: 16px; line-height: 1.25; }
+.bar-row .track { height: 26px; background: color-mix(in oklab, var(--rule) 45%, transparent); position: relative; border-radius: 3px; overflow: hidden; }
+.bar-row .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--c, var(--ink)); transition: width 1s cubic-bezier(.2, .8, .2, 1); }
+.bar-row .val { font: 700 18px/1 var(--display); text-align: right; }
+.bar-row .ref { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--red); }
+.bar-row small { display: block; font: 400 12px/1.3 var(--mono); color: var(--muted); }
+.diverge .track { background: none; border-left: 0; }
+.diverge .axis { display: block; z-index: 1; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--ink); }
+
+/* guess widgets */
+.game { background: var(--card); border: 2px solid var(--ink); padding: clamp(18px, 3vw, 30px); margin: 2em 0; box-shadow: 8px 8px 0 var(--red-soft); }
+.game h3 { margin-bottom: .3em; }
+.game .prompt { font-size: 18px; }
+.guess-row { display: flex; align-items: center; gap: 16px; margin: 18px 0; }
+.guess-row input[type=range] { flex: 1; accent-color: var(--red); height: 34px; }
+.guess-row output { font: 800 34px/1 var(--display); min-width: 3.2ch; text-align: right; }
+.btn { background: var(--ink); color: var(--paper); border: 0; border-radius: 999px; padding: 11px 20px; font: 600 14px/1 var(--mono); min-height: 44px; }
+.btn:hover { background: var(--red); }
+.btn.ghost { background: none; color: var(--ink); border: 1.5px solid var(--ink); }
+.btn:disabled { opacity: .45; cursor: default; }
+.reveal { display: none; }
+.revealed .reveal { display: block; animation: fade .5s ease-out; }
+.revealed .btn[id$="-btn"] { display: none; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* editor game */
+.pitches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0; }
+@media (width < 820px) { .pitches { grid-template-columns: 1fr; } }
+.pitch { text-align: left; background: var(--paper); border: 1.5px solid var(--rule); border-radius: 4px; padding: 16px; font: 400 16px/1.5 var(--body); position: relative; display: flex; flex-direction: column; gap: 10px; transition: border-color .2s, transform .2s; }
+.pitch:not(:disabled):hover { border-color: var(--ink); transform: translateY(-2px); }
+.pitch:disabled { cursor: default; }
+.pitch .who { font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.pitch .meter { display: none; }
+.round-done .pitch .meter { display: block; }
+.pitch .meter .track { height: 8px; background: color-mix(in oklab, var(--rule) 60%, transparent); border-radius: 4px; overflow: hidden; }
+.pitch .meter .fill { height: 100%; background: var(--blue); }
+.pitch .meter span { font: 600 12px/1.6 var(--mono); }
+.pitch.mine { border-color: var(--blue); border-width: 3px; }
+.pitch .badge { display: none; position: absolute; top: -11px; right: 10px; background: var(--red); color: #fff; font: 700 11px/1 var(--mono); padding: 5px 8px; border-radius: 3px; text-transform: uppercase; letter-spacing: .06em; }
+.round-done .pitch.team .badge { display: block; }
+.round-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); }
+.dots i.on { background: var(--ink); }
+.verdict { border-top: 1px dashed var(--rule); margin-top: 16px; padding-top: 16px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; font-size: 17px; }
+.verdict img { width: 96px; border-radius: 2px; box-shadow: 0 2px 8px #0003; cursor: zoom-in; }
+
+/* yardstick */
+.yard { position: relative; height: 120px; margin: 2em 0 1em; }
+.yard .line { position: absolute; left: 0; right: 0; top: 60px; height: 2px; background: var(--ink); }
+.yard .mark { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font: 600 13px/1.25 var(--mono); width: 120px; }
+.yard .mark b { display: block; font: 800 32px/1 var(--display); }
+.yard .mark::after { content: ""; display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--c); margin: 6px auto 0; border: 2px solid var(--paper); box-shadow: 0 0 0 2px var(--c); }
+.yard .gap { position: absolute; top: 56px; height: 10px; background: var(--red-soft); }
+
+/* room vignette */
+.vignette { margin-bottom: 2em; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; align-items: start; }
+@media (width < 820px) { .vignette { grid-template-columns: 1fr; } .vignette img { max-width: 260px; } }
+.vignette img { width: 100%; border-radius: 2px; box-shadow: 0 6px 24px #0003; cursor: zoom-in; }
+svg text { fill: var(--ink); font-family: var(--mono); }
+svg .muted { fill: var(--muted); }
+
+/* reader game */
+.ab { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.ab button { background: none; border: 3px solid transparent; padding: 0; border-radius: 4px; position: relative; transition: border-color .2s; }
+.ab button:not(:disabled):hover { border-color: var(--ink); }
+.ab img { width: 100%; height: auto; display: block; aspect-ratio: 4/5; object-fit: cover; border-radius: 2px; background: var(--rule); }
+.ab .res { display: none; position: absolute; inset: auto 0 0 0; background: var(--ink); color: var(--paper); font: 600 13px/1.4 var(--mono); padding: 10px; text-align: left; }
+.ab .res b { font: 800 26px/1 var(--display); display: block; }
+.ab-done .ab .res { display: block; animation: fade .4s; }
+.ab button.pick { border-color: var(--blue); }
+.ab button.win .res { background: var(--green); }
+
+/* wall */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.chip { border: 1.5px solid var(--c, var(--ink)); color: var(--c, var(--ink)); background: none; border-radius: 999px; padding: 7px 12px; font: 600 12px/1 var(--mono); min-height: 36px; }
+.chip[aria-pressed=true] { background: var(--c, var(--ink)); color: var(--paper); }
+.wall { max-height: 82vh; overflow-y: auto; padding: 4px 6px 4px 4px; align-content: start; overscroll-behavior: contain; border-block: 1px solid var(--rule); display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.wall button { padding: 0; border: 0; background: none; text-align: left; view-transition-name: match-element; }
+.wall img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; display: block; border-radius: 2px; box-shadow: 0 1px 3px #0003; }
+.wall .m { height: 5px; background: color-mix(in oklab, var(--rule) 60%, transparent); margin-top: 4px; }
+.wall .m i { display: block; height: 100%; background: var(--c); }
+.wall .n { font: 400 11px/1.3 var(--mono); color: var(--muted); display: flex; justify-content: space-between; }
+.wall button:hover img, .wall button:focus-visible img { outline: 3px solid var(--red); }
+.scatter-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+@media (width < 860px) { .scatter-wrap { grid-template-columns: 1fr; } }
+.scatter circle { cursor: pointer; transition: r .15s; stroke: var(--paper); stroke-width: 1; }
+.scatter circle:hover, .scatter circle:focus-visible { r: 8; outline: none; stroke: var(--ink); stroke-width: 2; }
+.scatter .axis line, .scatter .axis path { stroke: var(--rule); }
+
+/* ideas explorable */
+.ideas-plot circle { transition: opacity .25s, fill .25s; }
+.big-r { font: 800 clamp(40px, 6vw, 72px)/1.2 var(--display); margin-bottom: 10px; }
+.big-r.neg { color: var(--red); }
+.big-r.pos { color: var(--green); }
+
+/* spike */
+.spike { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-top: 2em; }
+.card { background: var(--card); border: 1px solid var(--rule); padding: 18px 18px 16px; position: relative; font-size: 16px; line-height: 1.5; transform: rotate(var(--r, 0deg)); transition: transform .25s; }
+.card:hover { transform: rotate(0) translateY(-3px); }
+.card::before { content: ""; position: absolute; top: -9px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--red); box-shadow: 0 2px 3px #0005; }
+.card h3 { font-size: 21px; margin-top: 4px; }
+.card q { display: block; font-style: italic; color: var(--muted); margin-bottom: 10px; }
+.card .tech { font: 600 12px/1.4 var(--mono); color: var(--blue); border-top: 1px dashed var(--rule); padding-top: 10px; display: flex; justify-content: space-between; gap: 10px; }
+.card .tech b { color: var(--ink); }
+
+/* audiences */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.5em 0 0; }
+.tabs [role=tab] { border: 1.5px solid var(--ink); background: none; border-radius: 999px; padding: 9px 14px; font: 600 13px/1 var(--mono); min-height: 40px; }
+.tabs [role=tab][aria-selected=true] { background: var(--ink); color: var(--paper); }
+.tabpanel { background: var(--card); border: 1px solid var(--rule); padding: 22px 24px; margin-top: 14px; }
+.tabpanel ul { margin: 0; padding-left: 1.1em; }
+.tabpanel li { margin-bottom: .6em; }
+
+/* methods */
+details { border-top: 1px solid var(--rule); padding: 12px 0; }
+details summary { cursor: pointer; font: 700 18px/1.3 var(--display); }
+details[open] summary { color: var(--red); }
+details p, details li { font-size: 16px; }
+:root { interpolate-size: allow-keywords; }
+details::details-content { block-size: 0; overflow: clip; transition: block-size .3s, content-visibility .3s allow-discrete; }
+details[open]::details-content { block-size: auto; }
+
+/* dialog */
+dialog { border: 0; padding: 0; max-width: min(980px, 94vw); width: 100%; max-height: 92vh; background: var(--card); color: var(--ink); border-radius: 6px; box-shadow: 0 20px 60px #0008; opacity: 1; transform: none; transition: opacity .25s, transform .25s, overlay .25s allow-discrete, display .25s allow-discrete; }
+@starting-style { dialog[open] { opacity: 0; transform: translateY(16px); } }
+dialog::backdrop { background: #000a; }
+.dlg { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); }
+@media (width < 760px) { .dlg { grid-template-columns: 1fr; } }
+.dlg img { width: 100%; display: block; background: var(--rule); aspect-ratio: 4/5; }
+.dlg .body { padding: 22px 24px; overflow: auto; max-height: 92vh; font-size: 16px; }
+.dlg .close { position: absolute; top: 10px; right: 10px; background: var(--ink); color: var(--paper); border: 0; }
+.dlg h3 { padding-right: 36px; }
+.meters { display: grid; gap: 8px; margin: 14px 0; }
+.meters div { display: grid; grid-template-columns: 120px 1fr 44px; gap: 10px; align-items: center; font: 600 12px/1 var(--mono); }
+.meters meter { width: 100%; height: 12px; }
+.dlg .nav { display: flex; gap: 8px; margin-top: 14px; }
+footer { padding: 40px 0 80px; border-top: 2px solid var(--ink); font: 400 13px/1.6 var(--mono); color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wide">
+    <a href="../">Data Stories</a>
+    <nav aria-label="Sections">
+      <a href="#clock">The clock</a><a href="#silence">Silence</a><a href="#editor">The editor</a><a href="#pitch">The pitch</a><a href="#reader">The reader</a><a href="#novelty">Novelty</a><a href="#spike">The spike</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wide hero-grid">
+    <div>
+      <span class="kicker">An experiment in AI-era newsrooms · IIT Madras · Nov 2026</span>
+      <h1>The stories <em>nobody</em> told</h1>
+      <p class="dek">228 student newsrooms, each armed with AI, had <b>45 minutes</b> to turn India's Time Use Survey into a data poster. Making the poster was the easy part. <b>Choosing what to make, and getting everyone to show up</b>, was not.</p>
+      <p class="byline">Tools in Data Science · GA4 Q3 “Time Use Charts” · 528 students · 12,663 chat messages · 5,219 peer votes</p>
+    </div>
+    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+  </div>
+  <div class="wide">
+    <div class="stats-row">
+      <div><b>228</b><span>newsrooms of 3</span></div>
+      <div><b>661</b><span>story pitches</span></div>
+      <div><b>206</b><span>posters published</span></div>
+      <div><b>443</b><span>pitches spiked</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="clock">
+  <div class="prose">
+    <span class="kicker">01 · The assignment</span>
+    <h2>Three strangers, one survey, 45 minutes</h2>
+    <p class="lede">Imagine you're dropped into a newsroom with two people you've never met. You have India's <a href="https://microdata.gov.in/NADA/index.php/catalog/236">Time Use Survey 2024</a>, a theme, and whatever AI tools you like. The clock is already running.</p>
+    <p>That was the deal for students of <em>Tools in Data Science</em> at IIT Madras on three evenings in November 2026. Each student was given one of six themes, all about how Indians spend their 1,440 minutes a day:</p>
+    <ul class="themes" id="theme-list"></ul>
+    <p>For the first 15 minutes, everyone worked <strong>alone</strong>. Each wrote one story pitch, under 400 characters, which their teammates could not see. At the 15-minute mark the pitches were revealed and the chat opened. From then on, the rules were brutal:</p>
+    <div class="clock" aria-label="Game timeline">
+      <div class="clock-bar"><div class="p1">Part 1 · Work alone<span class="note">pitch one idea, hidden</span></div><div class="p2">Part 2 · Agree, then make<span class="note">unanimous vote unlocks the poster</span></div><div class="p3"></div></div>
+      <div class="clock-ticks"><span>0:00</span><span>15:00 · pitches revealed</span><span>45:00</span></div>
+    </div>
+    <p><strong>Everyone must vote for the same pitch.</strong> No majority rule, no tie-breaks, no timeout. Until all three agree, nobody can touch the poster. Then each person has one job:</p>
+  </div>
+  <div class="wide"><div class="roles">
+    <div class="role"><i class="bi bi-palette"></i><b>Designer</b>Uploads the chart artwork: a 1080 × 1350 poster. Usually made with an AI tool.</div>
+    <div class="role"><i class="bi bi-pencil"></i><b>Writer</b>Writes the headline, subtitle, caption and the evidence behind it.</div>
+    <div class="role"><i class="bi bi-search"></i><b>Reviewer</b>Can't edit anything. Answers: what will readers misunderstand? What could undermine this claim?</div>
+  </div></div>
+  <div class="prose">
+    <p>Everyone approves the final version and it's published. Days later, each poster was marked on three things: <span class="hl">how much ~50 peers preferred it</span> in blind A/B comparisons (40%), <span class="hl">how unusual its finding was</span> by AI embedding similarity (30%), and <span class="hl">whether an AI, shown only the poster, could work out the intended finding</span> (30%). Accuracy was not marked.</p>
+    <p>The game server logged everything: every pitch, vote, chat message, upload and edit, to the millisecond. So we can watch all 228 newsrooms at once.</p>
+  </div>
+</section>
+
+<section id="rooms" style="padding-bottom:0">
+  <div class="prose">
+    <span class="kicker">02 · 228 newsrooms, minute by minute</span>
+    <h2>The pulse of a deadline</h2>
+    <p>Each horizontal line below is one newsroom. Time runs left to right, from 0 to 46 minutes. Scroll to step through it.</p>
+  </div>
+  <div class="scrolly">
+    <div class="steps" id="steps">
+      <div class="step" data-step="alone"><div><h3>0–15 min · Alone with an AI</h3><p>Grey dots are the moment each student first submitted a pitch. Half the newsrooms had their first pitch in within <b id="s-first-idea">…</b>. That's not research. That's a prompt.</p><p>The last pitches trickle in up to the 15-minute wall.</p></div></div>
+      <div class="step" data-step="agree"><div><h3>15 min · The reveal</h3><p>At 15:00 the pitches appear and the chat opens. The red tick marks the moment all three agreed.</p><p>The typical room agreed <b id="s-agree">…</b> after the reveal. Most newsrooms spent less time choosing their story than it takes to make tea.</p></div></div>
+      <div class="step" data-step="make"><div><h3>15–45 min · Making it</h3><p>Blue squares are chart uploads. Filled circles mark the published poster, coloured by theme.</p><p>The median newsroom published at <b id="s-sub">…</b>, after a median of <b>52</b> chat messages and <b>2</b> chart uploads.</p></div></div>
+      <div class="step" data-step="fail"><div><h3>22 newsrooms published nothing</h3><p>Rows with a red ✕ never published. <b>10</b> never agreed on a pitch at all. Another <b>12</b> agreed but did not get every member to approve a poster.</p><p>Faint rows show chat. Some failing rooms chatted the whole time.</p></div></div>
+      <div class="step" data-step="outlier"><div><h3>And then there's this one</h3><p>The highlighted room argued for <b>18 minutes</b>, longer than almost anyone. It agreed at 33:06 with only 12 minutes left.</p><p>It finished 4th of 206. We'll come back to it.</p></div></div>
+      <div class="step" data-step="explore"><div><h3>Your turn</h3><p>Hover over a row (or tap it) to see the newsroom. Click to open its poster. Re-sort the rooms with the menu above the chart.</p></div></div>
+    </div>
+    <div class="graphic">
+      <div class="chart-head">
+        <label>Sort rooms by <select id="tl-sort">
+          <option value="c">when they agreed</option><option value="sub">when they published</option><option value="score">poster score</option><option value="pre">messages before agreeing</option><option value="theme">theme</option>
+        </select></label>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--muted);border-radius:50%"></i>pitch</span>
+          <span><i class="sw" style="background:var(--red);width:3px"></i>agreed</span>
+          <span><i class="sw" style="background:var(--blue)"></i>chart upload</span>
+          <span><i class="sw" style="background:var(--ink);border-radius:50%"></i>published</span>
+          <span style="color:var(--red)">✕ none</span>
+        </div>
+      </div>
+      <div class="canvas-wrap"><canvas id="timeline" tabindex="0" role="img" aria-label="Timeline of 228 newsrooms. Use up and down arrow keys to move between rooms and Enter to open a poster."></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section id="silence">
+  <div class="prose">
+    <span class="kicker">03 · The real enemy</span>
+    <h2>Disagreement didn't kill newsrooms. Silence did.</h2>
+    <p>A unanimous-vote rule sounds like a recipe for gridlock. You'd expect the failed newsrooms to be the ones that couldn't settle an argument.</p>
+    <div class="game" id="g-silence">
+      <h3>Guess</h3>
+      <p class="prompt">In <b>95%</b> of newsrooms where all three people pitched an idea, the team published a poster. What share published when <b>someone didn't pitch</b>?</p>
+      <div class="guess-row"><input type="range" id="silence-in" min="0" max="100" value="80" aria-label="Your guess, percent"><output id="silence-out" for="silence-in">80%</output></div>
+      <button class="btn" id="silence-btn">Reveal</button>
+      <div class="reveal">
+        <div class="bars" id="silence-bars"></div>
+        <p id="silence-msg"></p>
+      </div>
+    </div>
+    <p>Of the 10 newsrooms that never agreed, <strong>9 had a member who never cast a vote</strong>. They weren't stuck on an intellectual disagreement. They were stuck waiting for someone who wasn't there.</p>
+    <p>In one room, the two active students exchanged 146 messages. Their pitches were compatible. Their third colleague never pitched and never voted. Eventually the conversation drifted from the assignment to their other courses. They had abandoned the newsroom but kept the company.</p>
+    <p class="note">For anyone designing multi-agent AI systems, this is the same bug: a workflow that needs every agent to agree has a single point of failure. You need a liveness check and a fallback, not just a deadline.</p>
+  </div>
+</section>
+
+<section id="editor">
+  <div class="prose">
+    <span class="kicker">04 · Be the editor</span>
+    <h2>You have three pitches. Pick one.</h2>
+    <p>Most newsrooms agreed within minutes. Did they pick well? To find out, we had two AI models (GPT-6 Luna and Claude Haiku 5.5) score all 661 pitches, without knowing who wrote them or which one won. They rated each pitch on story value, specificity, evidence, feasibility and originality.</p>
+    <p>Now it's your turn. These are real pitches from five newsrooms, lightly trimmed. Roles are hidden, as they were from the AI judges. Pick the one you'd commission.</p>
+  </div>
+  <div class="wide" style="max-width:1080px">
+    <div class="game" id="g-editor" aria-live="polite">
+      <div class="round-nav"><span class="kicker" id="ed-theme" style="margin:0"></span><div class="dots" id="ed-dots"></div></div>
+      <div class="pitches" id="ed-pitches"></div>
+      <div class="reveal"><div class="verdict" id="ed-verdict"></div></div>
+      <div class="round-nav" style="margin-top:16px"><span class="note" id="ed-score"></span><button class="btn" id="ed-next" disabled>Next newsroom →</button></div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>We chose these five because they're instructive, so they include more misses than usual. Across all 217 newsrooms with a real choice, here's how the students' picks compare with picking at random, and with always picking the judges' favourite:</p>
+    <div class="yard" id="yard" role="img" aria-label="Average editorial quality: random pick 63, students 72, best available 80"></div>
+    <p class="note">Average AI-judged quality (0–100) of the pitch each strategy would have chosen, 217 newsrooms.</p>
+    <p>The students did clearly better than chance. But they captured only about <strong>half</strong> of the value that choosing could have added. In <strong>94 of 217</strong> newsrooms, the judges' average favoured a pitch the team rejected. In <strong>65</strong>, both judges independently preferred the same rejected pitch.</p>
+    <p>That's value left on the table without anyone needing a better idea, better data or a better AI. Just a better choice from what was already in the room.</p>
+  </div>
+</section>
+
+<section id="pitch">
+  <div class="prose">
+    <span class="kicker">05 · The pitch</span>
+    <h2>Who wins when everyone has an AI?</h2>
+    <p>If idea quality doesn't fully explain which pitch wins, what does? Something happened in the 15 minutes when nobody could see anyone else's pitch.</p>
+    <div class="game" id="g-order">
+      <h3>Guess</h3>
+      <p class="prompt">Pitches were hidden until 15:00. So does it matter who submitted first? Pick the chance that the <b>first</b> person to submit had their pitch chosen.</p>
+      <div class="guess-row"><input type="range" id="order-in" min="0" max="100" value="33" aria-label="Your guess, percent"><output id="order-out" for="order-in">33%</output></div>
+      <button class="btn" id="order-btn">Reveal</button>
+      <div class="reveal"><div class="bars" id="order-bars"></div><p class="note">205 newsrooms that agreed, with three non-blank pitches. Equal odds would be 33% each (red line).</p></div>
+    </div>
+    <p>The first to submit won <strong>more than twice as often</strong> as the last. Nobody could see the order, so this is unlikely to be anchoring. The likelier story is preparation. Many students arrived with far more than an idea:</p>
+    <blockquote>I have all my idea's content ready (for all 3 of us) as Drive links and we can finish the whole thing in 5-10 mins if everyone cooperates.<cite>— a student, in chat</cite></blockquote>
+    <p>With AI, a pitch can arrive as a nearly finished product. And the conversation shows it. Students who said in chat, before the team agreed, that they were ready, or who cited sources, won far more often:</p>
+    <div class="bars" id="signal-bars"></div>
+    <p class="note">640 non-blank pitch authors in newsrooms that agreed. Keyword matching on chat before agreement; exploratory, not causal.</p>
+    <p>When we tried to predict which pitch would win, the AI judges' quality score got it right 55% of the time. Chat signals alone (words exchanged, readiness, sources, challenges) got it right <strong>62%</strong> of the time.</p>
+    <div class="bars" id="model-bars"></div>
+    <p class="note">Logistic models trained on two sessions, tested on the third. 217 decisions.</p>
+    <p>One of the best pitches in the whole exercise came from a Reviewer who didn't just pitch a finding. They pitched the strategy:</p>
+    <blockquote>Almost everyone in the batch is submitting generic 'Men vs. Women housework/leisure' charts, which hurts Uniqueness (25%). Let's vote for my Mass-Media Reach vs. Duration Inversion idea.<cite>— Reviewer, poster <a href="#poster=P055" data-poster="P055">P055</a>: highest uniqueness, 2nd highest overall</cite></blockquote>
+    <p>That Reviewer was unusual. Across all newsrooms, Reviewers' pitches were rated almost as well as everyone else's, yet were chosen less often: <strong>27%</strong>, against 37% for Designers and 36% for Writers. Designers and Writers can promise to build it. Reviewers can only argue.</p>
+  </div>
+</section>
+
+<section id="argument">
+  <div class="prose">
+    <span class="kicker">06 · The 18-minute argument</span>
+    <h2>The newsroom that refused to hurry</h2>
+    <p>Remember the outlier? Here's its 46 minutes.</p>
+  </div>
+  <div class="wide" style="max-width:1080px">
+    <div class="vignette">
+      <figure style="margin:0"><svg id="vignette" viewBox="0 0 720 300" role="img" aria-label="Timeline of the livestock newsroom: 18 minutes of debate, chart uploaded 36 seconds after agreement, published at 41 minutes."></svg>
+      <figcaption>Bars: chat messages per minute. The room agreed at 33:06 and uploaded its chart about half a minute later.</figcaption></figure>
+      <img src="https://files.s-anand.net/pages/tds-2026-09-ga4-q3-time-use-charts/gallery/P153.webp" alt="Poster P153: Livestock — Mostly Women's Work in Rajasthan and Himachal" data-poster="P153" loading="lazy">
+    </div>
+  </div>
+  <div class="prose">
+    <p>The Writer pitched a finding: women do less goods-production work because domestic chores impose a <em>time ceiling</em>. The Designer pushed back:</p>
+    <blockquote>Writer's numbers are right, but 'women hit a time ceiling' is a cause the data can't show, so markers may cut correctness.<cite>— Designer</cite></blockquote>
+    <blockquote>That is a great point about causation vs correlation!<cite>— Writer, eventually</cite></blockquote>
+    <p>They chose a different finding: in Rajasthan and Himachal, rural women spend over twice as long as men tending livestock, but the pattern flips in Chhattisgarh. Because they'd all prepared before the meeting, the chart was ready. <strong>18 minutes arguing. 8 minutes making.</strong> 4th of 206.</p>
+    <p>One room proves nothing. But across all of them, talking before agreeing tended to help, and grinding away afterwards didn't:</p>
+    <div class="bars" id="pre-bars"></div>
+    <p class="note">Average poster score by messages exchanged before agreement. About 50 posters per group.</p>
+    <div class="bars diverge" id="effort-bars"></div>
+    <p class="note">Spearman rank correlation with final poster score, 206 posters. None of these is strong; that's the point.</p>
+    <p>More chart uploads, later submission and more time making the poster did not buy better posters. In an AI-enabled newsroom, <span class="hl">the bottleneck is deciding what to make, not making it.</span></p>
+  </div>
+</section>
+
+<section id="reader">
+  <div class="prose">
+    <span class="kicker">07 · Be the reader</span>
+    <h2>Which poster would you stop for?</h2>
+    <p>After the deadline, 638 students judged pairs of posters, blind: <em>which is better, and why?</em> Each poster faced about 50 comparisons. Try a few. Guess which poster the crowd preferred.</p>
+  </div>
+  <div class="wide" style="max-width:820px">
+    <div class="game" id="g-reader" aria-live="polite">
+      <div class="round-nav"><span class="kicker" id="ab-theme" style="margin:0"></span><span class="note" id="ab-score"></span></div>
+      <div class="ab" id="ab"></div>
+      <div class="round-nav"><span class="note" id="ab-msg">Click the poster you think won more often.</span><button class="btn" id="ab-next" disabled>Another pair →</button></div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>When readers explained their choice, they mostly talked about <strong>clarity</strong>. Almost nobody mentioned accuracy:</p>
+    <div class="bars" id="reason-bars"></div>
+    <p class="note">5,219 reasons, overlapping keyword categories.</p>
+    <blockquote>Poster A is cleaner and more cohesive, with two clear charts matching the caption, while Poster B's caption mentions men's numbers not shown in the chart.<cite>— a peer reader</cite></blockquote>
+    <p>Below is every published poster. Sort them by any score and see who rises. Then look at the scatter: the three scores barely move together. A poster that readers love is a little more likely to be understood by an AI (r = <b id="r-pc">…</b>), but originality is unrelated to either (r = <b id="r-pu">…</b>, <b id="r-uc">…</b>). <strong>Being unusual didn't cost these posters clarity or popularity.</strong></p>
+  </div>
+  <div class="wide">
+    <div class="filters" id="wall-filters">
+      <span class="note">Sort by</span>
+      <select id="wall-sort" class="chip" aria-label="Sort posters by"><option value="total">overall score</option><option value="pref">peer preference</option><option value="comp">AI comprehension</option><option value="uniq">uniqueness</option></select>
+      <span class="note" style="margin-left:8px">Theme</span>
+    </div>
+    <div class="scatter-wrap">
+      <div class="wall" id="wall"></div>
+      <figure style="margin:0;position:sticky;top:64px">
+        <div class="chart-head"><label>x <select id="sc-x"><option value="pref">peer preference</option><option value="comp">AI comprehension</option><option value="uniq">uniqueness</option></select></label><label>y <select id="sc-y"><option value="comp">AI comprehension</option><option value="pref">peer preference</option><option value="uniq">uniqueness</option></select></label><span id="sc-r" class="mono"></span></div>
+        <svg class="scatter" id="scatter" viewBox="0 0 480 440" role="img" aria-label="Scatterplot of the posters' scores"></svg>
+        <figcaption>Each dot is a poster, coloured by theme. Click one to open it. Scores are percentages of each criterion's range.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="novelty">
+  <div class="prose">
+    <span class="kicker">08 · When the metric rewards nonsense</span>
+    <h2>The most original idea was “work without pay”</h2>
+    <p>Uniqueness was marked the way many AI systems measure novelty: turn each idea into an embedding and see how far it sits from its nearest neighbour. Far away means original.</p>
+    <p>Then we applied the same measure to all 661 pitches. Among the most “novel”: <em>“work without pay.”</em> And <em>“a woman getting drown in a spiral inside the kitchen sink, dressed as a corporate employ.”</em> They're unusual. They're also not findings.</p>
+    <p>Across all pitches, semantic novelty had a <strong>negative</strong> correlation with the judges' quality score (ρ = <b id="nov-q">…</b>), and essentially none with their originality rating. Thin ideas look novel because they have no substance to resemble anything.</p>
+  </div>
+  <div class="wide" style="max-width:1000px">
+    <div class="game">
+      <h3>Filter for substance, then measure surprise</h3>
+      <p class="prompt">Drag the slider to ignore weak pitches. Watch whether embedding novelty starts agreeing with the judges' sense of originality.</p>
+      <div class="guess-row"><label for="nov-in" class="note">Minimum quality</label><input type="range" id="nov-in" min="0" max="85" step="5" value="0"><output id="nov-out" for="nov-in">0%</output></div>
+      <div class="scatter-wrap" style="align-items:center">
+        <svg id="ideas-plot" class="ideas-plot" viewBox="0 0 520 400" role="img" aria-label="661 pitches: embedding novelty against judged quality"></svg>
+        <div>
+          <p class="note" style="margin:0">Correlation between embedding novelty and judged originality, among <b id="nov-n">661</b> pitches</p>
+          <div class="big-r" id="nov-r" aria-live="polite">…</div>
+          <p id="nov-msg" style="font-size:17px"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Once weak pitches are filtered out, novelty and originality start to agree, modestly. The fix generalises to any AI-scored creativity contest, hackathon or innovation pipeline: <span class="hl">set a floor for substance before you reward surprise.</span> A novelty detector run on raw proposals will happily reward nonsense.</p>
+  </div>
+</section>
+
+<section id="spike">
+  <div class="prose">
+    <span class="kicker">09 · The spike</span>
+    <h2>The stories nobody told</h2>
+    <p>Old newsrooms had a literal spike: a metal nail on the editor's desk where rejected stories went to die. This exercise left 443 pitches on the spike. Of those, 83 scored at least 80% with the AI judges.</p>
+    <p>Here are ten. Each is also a reusable trick for finding stories in data. The figures are students' own claims and haven't been fact-checked.</p>
+  </div>
+  <div class="wide"><div class="spike" id="spike-cards"></div></div>
+  <div class="prose" style="margin-top:2em">
+    <p>Not every spiked pitch was a loss. In 59 newsrooms where both judges preferred a rejected pitch, the finished poster was rated better than the original pitch in 49. One team began with a vague question, “How do holidays change grandparents' lives?”, and ended with a sharp poster: <a href="#poster=P191" data-poster="P191">holidays cut paid work by 90 minutes but housework by only 10</a>. <strong>Choosing an idea and developing one are different skills.</strong></p>
+  </div>
+</section>
+
+<section id="lessons">
+  <div class="prose">
+    <span class="kicker">10 · What to take back to your newsroom</span>
+    <h2>When making gets cheap, judgment gets expensive</h2>
+    <p>AI made production nearly free in these newsrooms. What still separated good from great was human: showing up, choosing well, arguing honestly, and noticing what's wrong.</p>
+    <div class="tabs" role="tablist" id="aud-tabs"></div>
+    <div class="tabpanel" role="tabpanel" id="aud-panel" tabindex="0"></div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="prose">
+    <span class="kicker">Notes</span>
+    <h2 style="font-size:34px">How we know, and what we don't</h2>
+    <details name="m"><summary>Data</summary><p>Three live sessions on 12, 13 and 14 November 2026. Room event logs (pitches, votes, chat, uploads, edits, approvals) from the game server; 5,219 valid blind peer comparisons from 638 reviewers; final poster marks. All student identities are removed. Poster IDs match the <a href="https://files.s-anand.net/pages/tds-2026-09-ga4-q3-time-use-charts/">public results gallery</a>, where every poster, score and AI interpretation can be inspected.</p></details>
+    <details name="m"><summary>Scores</summary><p><b>Preference</b>: Bradley–Terry strength from peer votes, ties counted as half wins, min–max scaled. <b>Uniqueness</b>: Gemini Embedding 2 cosine similarity to the nearest selected idea by another author, min–max scaled (observed range 0.863–0.993). <b>Comprehension</b>: GPT-6 Luna described each poster without seeing the intended idea; two further Luna calls rated the match on a 0–4 scale. 83% of posters scored at least 3 of 4.</p></details>
+    <details name="m"><summary>Pitch evaluation</summary><p>All 661 non-blank pitches were scored 0–4 on five equally weighted criteria by GPT-6 Luna and Claude Haiku 5.5, blind to author, role, vote and outcome. The two judges' totals had a rank correlation of 0.85; where neither tied, they agreed on which pitch in a room was better 92% of the time. Dropping any one criterion still leaves 89–92 rooms where a rejected pitch scored higher (94 with all five). The equal weights are our choice.</p></details>
+    <details name="m"><summary>Caveats</summary><ul>
+      <li><b>Accuracy was not checked.</b> A “good” poster here is preferred, understood or unusual, not necessarily true. Don't cite these Time Use findings without verifying them.</li>
+      <li>The process findings are observational. Persuasive language may signal a strong idea rather than cause its selection.</li>
+      <li>We can't see students' private AI use. Peer readers may also have used AI.</li>
+      <li>LLM judges share biases, for example towards pitches with specific numbers.</li>
+      <li>The five “Be the editor” rooms were chosen to illustrate, not sampled at random.</li>
+    </ul></details>
+    <details name="m"><summary>Reproduce</summary><p><code>scripts/build.py</code> builds <code>data.json</code> and the thumbnails from the private game logs and grading files; it prints every headline number in this story. The scoring and pitch-evaluation analyses were run separately with GPT-6 Luna, Claude Haiku 5.5 and Gemini Embedding 2 for about US$0.09 per 206 posters.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="prose">Analysis of the TDS September 2026 GA4 “Time Use Charts” exercise. Posters are student work with AI-generated artwork. Data from India's <a href="https://microdata.gov.in/NADA/index.php/catalog/236">Time Use Survey 2024</a> (NSO, MoSPI). <a href="../">More data stories →</a></div></footer>
+
+<dialog id="dlg" closedby="any" aria-labelledby="dlg-title">
+  <div class="dlg">
+    <img id="dlg-img" alt="">
+    <div class="body">
+      <button class="icon-btn close" id="dlg-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+      <span class="kicker" id="dlg-kicker"></span>
+      <h3 id="dlg-title"></h3>
+      <p id="dlg-sub" class="note"></p>
+      <div class="meters" id="dlg-meters"></div>
+      <p id="dlg-text"></p>
+      <p class="note"><b>What the AI understood, seeing only the poster:</b><br><span id="dlg-ai"></span></p>
+      <p class="note" id="dlg-meta"></p>
+      <div class="nav"><button class="btn ghost" id="dlg-prev">← Prev</button><button class="btn ghost" id="dlg-next">Next →</button></div>
+    </div>
+  </div>
+</dialog>
+<div class="tip" id="tip" aria-hidden="true"></div>
+
+<script type="module">
+// @ts-check
+const FULL = "https://files.s-anand.net/pages/tds-2026-09-ga4-q3-time-use-charts/gallery/";
+const THEMES = {
+  "second-shift": "The Second Shift", commute: "Hours on the Road", "free-time": "Who Gets an Evening?",
+  childhood: "School Bags and Water Pots", elders: "Grandparents on Duty", uncounted: "The Uncounted Economy",
+};
+const METRICS = { total: "Overall score", pref: "Peer preference", comp: "AI comprehension", uniq: "Uniqueness" };
+const $ = (s, el = document) => el.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === "style" ? (el.style.cssText = v) : k.startsWith("on") ? el.addEventListener(k.slice(2), v) : el.setAttribute(k, v);
+  el.append(...kids.flat().filter((k) => k != null));
+  return el;
+};
+const svgEl = (tag, attrs = {}) => { const el = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); return el; };
+const fmtMin = (m) => `${Math.floor(m)}:${String(Math.round((m % 1) * 60)).padStart(2, "0")}`;
+const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const thColor = (t) => `var(--th-${t})`;
+
+// ---- URL state: #?key=value, kept with replaceState so every control is shareable ----
+const state = new URLSearchParams(location.hash.replace(/^#\??/, "").includes("=") ? location.hash.replace(/^#\??/, "") : "");
+const save = () => history.replaceState(null, "", "#?" + state.toString());
+
+// ---- dark mode ----
+const root = document.documentElement;
+const setDark = (on) => { root.classList.toggle("dark", on); $("#theme-toggle i").className = on ? "bi bi-sun" : "bi bi-moon-stars"; localStorage.setItem("tuc-dark", on ? "1" : "0"); window.dispatchEvent(new Event("themechange")); };
+setDark((localStorage.getItem("tuc-dark") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "1" : "0")) === "1");
+$("#theme-toggle").addEventListener("click", () => setDark(!root.classList.contains("dark")));
+// Canvas needs resolved colours; custom properties with light-dark() only resolve on a real colour property.
+const probe = h("span", { style: "display:none" }); document.body.append(probe);
+const css = (v) => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+
+const res = await fetch("data.json");
+if (!res.ok) throw new Error(`data.json: ${res.status}`);
+const { stats: S, posters, rooms, ideas, rounds } = await res.json();
+const byId = Object.fromEntries(posters.map((p) => [p.id, p]));
+
+// ---- hero ----
+const heroIds = [...posters].sort((a, b) => b.pref - a.pref).filter((_, i) => i % 6 === 0).slice(0, 24);
+$("#mosaic").append(...heroIds.map((p, i) => h("img", { src: FULL + p.id + ".webp", alt: "", style: `--i:${i}`, fetchpriority: i < 6 ? "high" : "auto" })));
+$("#theme-list").append(...Object.entries(THEMES).map(([k, v]) => h("li", { style: `--c:${thColor(k)}` }, v)));
+
+// ---- bars helper ----
+function bars(el, rows, { max = 100, ref, suffix = "%", diverge = false } = {}) {
+  el.replaceChildren(...rows.map((r) => {
+    const fill = h("div", { class: "fill", style: `--c:${r.color ?? "var(--ink)"}` });
+    const track = h("div", { class: "track" }, fill, diverge ? h("i", { class: "axis" }) : null, ref != null ? h("i", { class: "ref", style: `left:${(ref / max) * 100}%` }) : null);
+    const row = h("div", { class: "bar-row" }, h("div", {}, r.label, r.sub ? h("small", {}, r.sub) : null), track, h("div", { class: "val" }, `${r.value > 0 && diverge ? "+" : ""}${r.value}${suffix}`.replace("-", "−")));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (diverge) Object.assign(fill.style, { left: r.value >= 0 ? "50%" : `${50 + (r.value / max) * 50}%`, width: `${(Math.abs(r.value) / max) * 50}%` });
+      else fill.style.width = `${(r.value / max) * 100}%`;
+    }));
+    return row;
+  }));
+}
+// Draw bars only when they scroll into view, so the growth animation is seen.
+const onView = (el, fn) => new IntersectionObserver((es, io) => es.forEach((e) => e.isIntersecting && (io.disconnect(), fn())), { threshold: 0.3 }).observe(el);
+
+// ---- poster dialog ----
+const dlg = /** @type {HTMLDialogElement} */ ($("#dlg"));
+let dlgList = posters.map((p) => p.id);
+function openPoster(id, list) {
+  if (list) dlgList = list;
+  const p = byId[id];
+  $("#dlg-img").src = FULL + p.id + ".webp";
+  $("#dlg-img").alt = `Poster ${p.id}: ${p.title}`;
+  $("#dlg-kicker").textContent = `${p.id} · ${THEMES[p.theme]}`;
+  $("#dlg-title").textContent = p.title;
+  $("#dlg-sub").textContent = p.sub;
+  $("#dlg-meters").replaceChildren(...Object.entries(METRICS).map(([k, v]) =>
+    h("div", {}, v, h("meter", { min: 0, max: 100, value: p[k], low: 40, high: 70, optimum: 100 }), `${Math.round(p[k])}%`)));
+  $("#dlg-text").textContent = p.text;
+  $("#dlg-ai").textContent = p.ai;
+  const agree = p.c != null ? `agreed at ${fmtMin(p.c)}, published at ${fmtMin(p.sub_at)}, ${p.pre} messages before agreeing, ${p.uploads} chart upload${p.uploads === 1 ? "" : "s"}` : "";
+  $("#dlg-meta").textContent = `Peer record: ${p.wins} wins, ${p.losses} losses, ${p.ties} ties from ${p.readers} readers. Most similar idea: ${p.near} (${p.sim}% similar). Newsroom ${agree}.`;
+  state.set("poster", id); save();
+  if (!dlg.open) dlg.showModal();
+}
+const step = (d) => { const i = dlgList.indexOf(state.get("poster") ?? ""); openPoster(dlgList[(i + d + dlgList.length) % dlgList.length]); };
+$("#dlg-prev").addEventListener("click", () => step(-1));
+$("#dlg-next").addEventListener("click", () => step(1));
+$("#dlg-close").addEventListener("click", () => dlg.close());
+dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+dlg.addEventListener("close", () => { state.delete("poster"); save(); });
+document.addEventListener("click", (e) => {
+  const a = /** @type {HTMLElement} */ (e.target).closest("[data-poster]");
+  if (a) { e.preventDefault(); openPoster(a.getAttribute("data-poster")); }
+});
+
+// ---- timeline (canvas: 228 rows × 46 minutes of chat heat is too many SVG nodes) ----
+const firstIdeas = rooms.filter((r) => r.ideas.length).map((r) => Math.min(...r.ideas));
+$("#s-first-idea").textContent = `${Math.round(median(firstIdeas) * 60)} seconds`;
+$("#s-agree").textContent = `${(median(rooms.filter((r) => r.c).map((r) => r.c)) - 15).toFixed(1)} minutes`;
+$("#s-sub").textContent = fmtMin(median(rooms.filter((r) => r.sub).map((r) => r.sub)));
+const canvas = /** @type {HTMLCanvasElement} */ ($("#timeline"));
+const ctx = canvas.getContext("2d");
+let tlMode = "explore", tlOrder = [], tlHover = -1;
+const score = (r) => (r.p ? byId[r.p].total : -1);
+const sorters = {
+  c: (a, b) => (a.c ?? 99) - (b.c ?? 99) || (a.sub ?? 99) - (b.sub ?? 99),
+  sub: (a, b) => (a.sub ?? 99) - (b.sub ?? 99),
+  score: (a, b) => score(b) - score(a),
+  pre: (a, b) => b.pre - a.pre,
+  theme: (a, b) => a.t.localeCompare(b.t) || (a.c ?? 99) - (b.c ?? 99),
+};
+function sortTimeline() { tlOrder = [...rooms].sort(sorters[$("#tl-sort").value]); drawTimeline(); }
+function tlGeom() {
+  const W = canvas.clientWidth, H = canvas.clientHeight, L = 8, R = 22, T = 22, B = 8;
+  return { W, H, L, T, x: (m) => L + (m / 46) * (W - L - R), rh: (H - T - B) / tlOrder.length };
+}
+function drawTimeline() {
+  const dpr = devicePixelRatio || 1;
+  canvas.width = canvas.clientWidth * dpr; canvas.height = canvas.clientHeight * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const g = tlGeom(), C = { ink: css("--ink"), muted: css("--muted"), red: css("--red"), blue: css("--blue"), rule: css("--rule"), soft: css("--red-soft") };
+  const show = { alone: ["ideas"], agree: ["ideas", "c"], make: ["c", "img", "sub"], fail: ["c", "sub", "fail", "chat"], outlier: ["c", "img", "sub"], explore: ["ideas", "c", "img", "sub", "fail", "chat"] }[tlMode];
+  const on = (k) => show.includes(k);
+  ctx.clearRect(0, 0, g.W, g.H);
+  // phase bands
+  ctx.fillStyle = C.soft; ctx.globalAlpha = 0.35; ctx.fillRect(g.x(15), g.T, g.x(45) - g.x(15), g.H - g.T); ctx.globalAlpha = 1;
+  ctx.fillStyle = C.muted; ctx.font = `11px ${getComputedStyle(document.body).getPropertyValue("--mono")}`;
+  for (const m of [0, 15, 30, 45]) { ctx.fillText(`${m}:00`, g.x(m) - (m ? 14 : 0), 13); ctx.fillStyle = C.rule; ctx.fillRect(g.x(m), g.T - 4, 1, g.H - g.T); ctx.fillStyle = C.muted; }
+  const r = Math.max(1.2, Math.min(3, g.rh * 0.45));
+  tlOrder.forEach((room, i) => {
+    const y = g.T + i * g.rh + g.rh / 2;
+    const dim = (tlMode === "fail" && room.sub != null) || (tlMode === "outlier" && room.p !== "P153");
+    ctx.globalAlpha = dim ? 0.12 : 1;
+    if (i === tlHover) { ctx.fillStyle = C.rule; ctx.fillRect(0, y - g.rh / 2, g.W, g.rh); }
+    const failing = tlMode === "fail" && room.sub == null;
+    if (on("chat")) room.chat.forEach((n, m) => { if (n) { ctx.fillStyle = failing ? C.red : C.muted; ctx.globalAlpha = (dim ? 0.12 : 1) * Math.min(failing ? 0.85 : 0.5, n / (failing ? 5 : 12)); ctx.fillRect(g.x(m), y - g.rh / 2, g.x(1) - g.x(0), g.rh); } });
+    ctx.globalAlpha = dim ? 0.12 : 1;
+    const end = room.sub ?? 46;
+    ctx.fillStyle = C.rule; ctx.fillRect(g.x(0), y - 0.5, g.x(end) - g.x(0), 1);
+    if (on("ideas")) { ctx.fillStyle = C.muted; room.ideas.forEach((m) => { ctx.beginPath(); ctx.arc(g.x(m), y, r * 0.8, 0, 7); ctx.fill(); }); }
+    if (on("c") && room.c != null) { ctx.fillStyle = C.red; ctx.fillRect(g.x(room.c) - 1, y - g.rh * 0.5, 2.5, g.rh); }
+    if (on("img")) { ctx.fillStyle = C.blue; room.img.forEach((m) => ctx.fillRect(g.x(m) - r * 0.8, y - r * 0.8, r * 1.6, r * 1.6)); }
+    if (on("sub") && room.sub != null) { ctx.fillStyle = css(`--th-${room.t}`); ctx.beginPath(); ctx.arc(g.x(room.sub), y, r * 1.25, 0, 7); ctx.fill(); }
+    if (on("fail") && room.sub == null) { ctx.fillStyle = C.red; ctx.font = `bold ${Math.max(8, g.rh * 1.6)}px sans-serif`; ctx.fillText("✕", g.x(46) + 2, y + g.rh * 0.6); }
+  });
+  ctx.globalAlpha = 1;
+  if (tlMode === "outlier") {
+    const i = tlOrder.findIndex((r) => r.p === "P153"), y = g.T + i * g.rh + g.rh / 2;
+    ctx.strokeStyle = C.red; ctx.lineWidth = 2; ctx.strokeRect(g.x(15), y - 7, g.x(33.1) - g.x(15), 14);
+    ctx.fillStyle = C.ink; ctx.font = `600 12px ${getComputedStyle(document.body).getPropertyValue("--mono")}`; ctx.fillText("18 min of debate →", g.x(15), y - 11);
+  }
+}
+const tip = $("#tip");
+function showTip(room, x, y) {
+  const p = room.p && byId[room.p];
+  tip.replaceChildren(
+    p ? h("img", { src: FULL + p.id + ".webp", alt: "" }) : null,
+    h("b", {}, THEMES[room.t]), h("br"),
+    room.c != null ? `Agreed at ${fmtMin(room.c)}` : "Never agreed", h("br"),
+    room.sub != null ? `Published at ${fmtMin(room.sub)}` : "No poster", h("br"),
+    `${room.chat.reduce((a, b) => a + b, 0)} messages · ${room.img.length} uploads`, h("br"),
+    room.silent ? `${room.silent} member(s) never voted` : "", p ? h("div", {}, h("b", {}, `Score ${Math.round(p.total)}%`), " · click to open") : null,
+  );
+  tip.classList.add("on");
+  tip.style.left = `${Math.min(x + 16, innerWidth - 320)}px`; tip.style.top = `${Math.min(y + 16, innerHeight - 180)}px`;
+}
+const hideTip = () => tip.classList.remove("on");
+const rowAt = (e) => { const g = tlGeom(), b = canvas.getBoundingClientRect(); return Math.floor((e.clientY - b.top - g.T) / g.rh); };
+canvas.addEventListener("pointermove", (e) => {
+  const i = rowAt(e);
+  if (i < 0 || i >= tlOrder.length) { hideTip(); tlHover = -1; return drawTimeline(); }
+  if (i !== tlHover) { tlHover = i; drawTimeline(); }
+  showTip(tlOrder[i], e.clientX, e.clientY);
+});
+canvas.addEventListener("pointerleave", () => { tlHover = -1; hideTip(); drawTimeline(); });
+canvas.addEventListener("click", (e) => { const r = tlOrder[rowAt(e)]; if (r?.p) openPoster(r.p, tlOrder.filter((x) => x.p).map((x) => x.p)); });
+canvas.addEventListener("keydown", (e) => {
+  if (!["ArrowUp", "ArrowDown", "Enter"].includes(e.key)) return;
+  e.preventDefault();
+  if (e.key === "Enter") { const r = tlOrder[tlHover]; return r?.p && openPoster(r.p, tlOrder.filter((x) => x.p).map((x) => x.p)); }
+  tlHover = Math.max(0, Math.min(tlOrder.length - 1, tlHover + (e.key === "ArrowDown" ? 1 : -1)));
+  drawTimeline();
+  const g = tlGeom(), b = canvas.getBoundingClientRect();
+  showTip(tlOrder[tlHover], b.left + g.x(46) - 300, b.top + g.T + tlHover * g.rh);
+});
+canvas.addEventListener("blur", hideTip);
+$("#tl-sort").value = state.get("sort") ?? "c";
+$("#tl-sort").addEventListener("change", () => { state.set("sort", $("#tl-sort").value); save(); sortTimeline(); });
+new ResizeObserver(drawTimeline).observe(canvas);
+window.addEventListener("themechange", drawTimeline);
+// Scrollytelling: IntersectionObserver picks the active step; CSS scroll timelines can't swap canvas content.
+const stepIO = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  document.querySelectorAll(".step").forEach((s) => s.classList.toggle("active", s === e.target));
+  tlMode = /** @type {HTMLElement} */ (e.target).dataset.step ?? "explore";
+  drawTimeline();
+}), { rootMargin: "-45% 0px -45% 0px" });
+document.querySelectorAll(".step").forEach((s) => stepIO.observe(s));
+sortTimeline();
+
+// ---- guess-then-reveal helper ----
+function guess(id, onReveal) {
+  const box = $(`#g-${id}`), input = $(`#${id}-in`), out = $(`#${id}-out`), btn = $(`#${id}-btn`);
+  input.addEventListener("input", () => (out.value = `${input.value}%`));
+  btn.addEventListener("click", () => { box.classList.add("revealed"); btn.disabled = true; input.disabled = true; onReveal(+input.value); });
+}
+const fullPct = Math.round((S.full_done / S.full_n) * 100), partPct = Math.round((S.part_done / S.part_n) * 100);
+guess("silence", (g) => {
+  bars($("#silence-bars"), [
+    { label: "Everyone pitched", sub: `${S.full_done} of ${S.full_n} rooms`, value: fullPct, color: "var(--green)" },
+    { label: "Someone didn't", sub: `${S.part_done} of ${S.part_n} rooms`, value: partPct, color: "var(--red)" },
+    { label: "Your guess", value: g, color: "var(--blue)" },
+  ]);
+  $("#silence-msg").textContent = `${Math.abs(g - partPct) <= 10 ? "Close." : g > partPct ? "Lower than you thought." : "Higher than you thought."} Just ${partPct}%. Teams where everyone contributed a first idea were almost twice as likely to finish.`;
+});
+guess("order", (g) => bars($("#order-bars"), [
+  { label: "First to submit", value: S.order[0], color: "var(--red)" },
+  { label: "Second", value: S.order[1], color: "var(--gold)" },
+  { label: "Third", value: S.order[2], color: "var(--muted)" },
+  { label: "Your guess (first)", value: g, color: "var(--blue)" },
+], { ref: 33 }));
+onView($("#signal-bars"), () => bars($("#signal-bars"), [
+  { label: "Said they were ready", sub: `${S.ready.n_yes} pitches`, value: S.ready.yes, color: "var(--red)" },
+  { label: "… didn't", value: S.ready.no, color: "var(--muted)" },
+  { label: "Cited sources or verification", sub: `${S.source.n_yes} pitches`, value: S.source.yes, color: "var(--red)" },
+  { label: "… didn't", value: S.source.no, color: "var(--muted)" },
+], { ref: 33 }));
+onView($("#model-bars"), () => bars($("#model-bars"), [
+  { label: "Random guess", value: 34, color: "var(--muted)" },
+  { label: "Who submitted when, and their role", value: 44, color: "var(--gold)" },
+  { label: "AI-judged idea quality", value: 55, color: "var(--blue)" },
+  { label: "Persuasion signals in chat", value: 62, color: "var(--red)" },
+  { label: "Everything combined", value: 68, color: "var(--ink)" },
+]));
+
+// ---- be the editor ----
+let edRound = 0, edMine = 0, edTeam = 0;
+const roleName = (r) => r[0].toUpperCase() + r.slice(1);
+function renderRound() {
+  const R = rounds[edRound], box = $("#g-editor");
+  box.classList.remove("revealed", "round-done");
+  $("#ed-theme").textContent = `Newsroom ${edRound + 1} of ${rounds.length} · ${THEMES[R.theme]}`;
+  $("#ed-dots").replaceChildren(...rounds.map((_, i) => h("i", { class: i <= edRound ? "on" : "" })));
+  $("#ed-next").disabled = true;
+  const best = Math.max(...R.pitches.map((p) => p.q));
+  $("#ed-pitches").replaceChildren(...R.pitches.map((p, i) => h("button", {
+    class: `pitch${p.chosen ? " team" : ""}`,
+    onclick: (e) => pick(e.currentTarget, p, best),
+  }, h("span", { class: "who" }, `Pitch ${i + 1}`), h("span", {}, `“${p.text}”`),
+    h("div", { class: "meter" }, h("span", {}, `${roleName(p.role)} · AI judges: ${p.q}%`), h("div", { class: "track" }, h("div", { class: "fill", style: `width:${p.q}%` })), h("span", { class: "note" }, `${p.words} words in chat before agreeing`)),
+    h("span", { class: "badge" }, "Team chose"))));
+}
+function pick(btn, p, best) {
+  const R = rounds[edRound], box = $("#g-editor"), team = R.pitches.find((x) => x.chosen), poster = byId[R.poster];
+  btn.classList.add("mine");
+  box.querySelectorAll(".pitch").forEach((b) => (b.disabled = true));
+  box.querySelectorAll(".who").forEach((w, i) => (w.textContent = `Pitch ${i + 1} · ${roleName(R.pitches[i].role)}`));
+  box.classList.add("revealed", "round-done");
+  if (p.q === best) edMine++;
+  if (team.q === best) edTeam++;
+  const you = p.q === best ? "You picked the judges' favourite." : `The judges preferred another pitch (${best}%).`;
+  const them = team.q === best ? "So did the team." : `The team chose a ${team.q}% pitch, written by the ${team.role}${team.words > 40 ? `, who wrote ${team.words} words arguing for it` : ""}.`;
+  const lessons = {
+    P171: "Yet their poster scored 79%, well above average. A strong pitch-maker can still deliver a strong poster.",
+    P142: "Then the poster quietly borrowed the rejected Writer's angle: same hours, only his are paid.",
+    P033: "The rejected pitch compared roles inside one household, which few teams attempted.",
+    P003: "A specific, numeric, surprising pitch, and the team spotted it. This is what good selection looks like.",
+    P042: "The 92% pitch separated who has access from how long they use it. Its author wrote 4 words in chat.",
+  };
+  $("#ed-verdict").replaceChildren(
+    h("div", {}, h("p", {}, h("b", {}, you), " ", them), h("p", { class: "note" }, `${lessons[R.poster] ?? ""} Published poster: “${poster.title}”, overall ${Math.round(poster.total)}%.`)),
+    h("img", { src: FULL + poster.id + ".webp", alt: `Poster ${poster.id}`, "data-poster": poster.id }),
+  );
+  $("#ed-score").textContent = `You matched the judges ${edMine}/${edRound + 1}. The teams: ${edTeam}/${edRound + 1}.`;
+  $("#ed-next").disabled = edRound === rounds.length - 1;
+}
+$("#ed-next").addEventListener("click", () => { edRound++; renderRound(); });
+renderRound();
+onView($("#yard"), () => {
+  const x = (v) => `${((v - 55) / 30) * 100}%`;
+  $("#yard").replaceChildren(h("div", { class: "line" }), h("div", { class: "gap", style: `left:${x(S.dec_random)};width:calc(${x(S.dec_best)} - ${x(S.dec_random)})` }),
+    ...[[S.dec_random, "Random pick", "var(--muted)"], [S.dec_actual, "Students", "var(--red)"], [S.dec_best, "Best in room", "var(--green)"]]
+      .map(([v, l, c]) => h("div", { class: "mark", style: `left:${x(v)};--c:${c}` }, h("b", {}, `${v}`), l)));
+});
+
+// ---- the 18-minute argument ----
+function vignette() {
+  const room = rooms.find((r) => r.p === "P153"), svg = $("#vignette"), W = 720, x = (m) => 30 + (m / 46) * (W - 50), base = 230;
+  svg.replaceChildren();
+  const add = (tag, a, text) => { const el = svgEl(tag, a); if (text) el.textContent = text; svg.append(el); return el; };
+  add("rect", { x: x(15), y: 40, width: x(room.c) - x(15), height: base - 40, fill: "var(--red-soft)", opacity: 0.7 });
+  add("rect", { x: x(room.c), y: 40, width: x(room.sub) - x(room.c), height: base - 40, fill: "color-mix(in oklab, var(--blue) 15%, transparent)" });
+  add("text", { x: x(15) + 6, y: 58, "font-size": 13, "font-weight": 600 }, "18 minutes of argument");
+  add("text", { x: x(room.c) + 4, y: 58, "font-size": 13, "font-weight": 600 }, "8 min making");
+  const maxC = Math.max(...room.chat);
+  room.chat.forEach((n, m) => n && add("rect", { x: x(m) + 1, y: base - (n / maxC) * 110, width: x(1) - x(0) - 2, height: (n / maxC) * 110, fill: "var(--muted)" }));
+  add("line", { x1: x(0), x2: x(46), y1: base, y2: base, stroke: "var(--ink)" });
+  for (const m of [0, 15, 30, 45]) add("text", { x: x(m), y: base + 18, "font-size": 11, "text-anchor": "middle", class: "muted" }, `${m}:00`);
+  const mark = (m, label, color, dy) => { add("line", { x1: x(m), x2: x(m), y1: 70, y2: base, stroke: color, "stroke-width": 2 }); add("text", { x: x(m), y: base + 36 + dy, "font-size": 12, "text-anchor": "middle", fill: color }, label); };
+  room.ideas.forEach((m) => add("circle", { cx: x(m), cy: base - 6, r: 5, fill: "var(--muted)" }));
+  add("text", { x: x(0), y: base - 70, "font-size": 12 }, `↓ all 3 pitched by ${fmtMin(Math.max(...room.ideas))}`);
+  mark(room.c, `agreed ${fmtMin(room.c)}`, "var(--red)", 0);
+  mark(room.img[0], "chart", "var(--blue)", 16);
+  mark(room.sub, `published ${fmtMin(room.sub)}`, "var(--ink)", 0);
+}
+vignette();
+onView($("#pre-bars"), () => bars($("#pre-bars"), S.pre_bins.map((b, i) => ({ label: b.hi > 1000 ? `${b.lo}+ messages` : `${b.lo}–${b.hi} messages`, value: b.score, color: ["var(--muted)", "var(--gold)", "var(--blue)", "var(--red)"][i] })), { max: 70, suffix: "" }));
+onView($("#effort-bars"), () => bars($("#effort-bars"), [
+  { label: "Messages before agreeing", value: S.rho_pre },
+  { label: "Minutes taken to agree", value: S.rho_consensus },
+  { label: "Number of chart uploads", value: S.rho_uploads },
+  { label: "Later publication", value: S.rho_sub },
+  { label: "Slower first chart after agreeing", value: S.rho_first_img },
+].map((r) => ({ ...r, color: r.value > 0 ? "var(--green)" : "var(--red)" })), { max: 0.5, suffix: "", diverge: true }));
+
+// ---- be the reader ----
+// Seeded pairs within a theme with a clear crowd verdict, so the game has an answer.
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const pairs = [];
+const pool = [...posters].sort(() => rand() - 0.5);
+for (const a of pool) for (const b of pool) if (a.id < b.id && a.theme === b.theme && Math.abs(a.pref - b.pref) >= 35 && !pairs.some(([x, y]) => [x, y].some((p) => p === a || p === b))) pairs.push([a, b]);
+let abIdx = 0, abRight = 0, abN = 0;
+function renderAB() {
+  const [a, b] = rand() < 0.5 ? pairs[abIdx] : [...pairs[abIdx]].reverse();
+  $("#g-reader").classList.remove("ab-done");
+  $("#ab-theme").textContent = THEMES[a.theme];
+  $("#ab-next").disabled = true;
+  $("#ab-msg").textContent = "Click the poster you think won more often.";
+  $("#ab").replaceChildren(...[a, b].map((p, i) => h("button", { "data-id": p.id, onclick: (e) => pickAB(e.currentTarget, p, a.pref > b.pref ? a : b) },
+    h("img", { src: FULL + p.id + ".webp", alt: `Poster ${i ? "B" : "A"}: ${p.title}`, loading: "lazy", width: 900, height: 1125 }),
+    h("div", { class: "res" }, h("b", {}, `${p.pref}%`), `peer preference · ${p.wins}W ${p.losses}L ${p.ties}T`, h("br"), `AI understood it: ${p.comp}%`))));
+}
+function pickAB(btn, p, winner) {
+  const box = $("#g-reader");
+  if (box.classList.contains("ab-done")) return openPoster(p.id);
+  box.classList.add("ab-done");
+  btn.classList.add("pick");
+  box.querySelectorAll(".ab button").forEach((b) => b.classList.toggle("win", b.getAttribute("data-id") === winner.id));
+  abN++; if (p === winner) abRight++;
+  $("#ab-msg").textContent = p === winner ? "You agreed with the crowd. Click a poster to open it." : "The crowd went the other way. Click a poster to open it.";
+  $("#ab-score").textContent = `You agreed with the crowd ${abRight}/${abN}`;
+  $("#ab-next").disabled = false;
+}
+$("#ab-next").addEventListener("click", () => { abIdx = (abIdx + 1) % pairs.length; renderAB(); });
+renderAB();
+onView($("#reason-bars"), () => bars($("#reason-bars"), [
+  ["Clarity / readability", 48], ["Story / message", 21], ["Visual design", 21], ["Numbers / data", 18], ["Novelty / surprise", 4], ["Clutter", 4], ["Emotional appeal", 3], ["Accuracy / sourcing", 2],
+].map(([label, value], i) => ({ label, value, color: i ? "var(--muted)" : "var(--red)" })), { max: 50 }));
+$("#r-pc").textContent = S.r_pref_comp; $("#r-pu").textContent = S.r_pref_uniq; $("#r-uc").textContent = S.r_uniq_comp;
+
+// ---- the wall + scatter ----
+const themeSel = new Set((state.get("themes") ?? "").split(",").filter(Boolean));
+$("#wall-filters").append(...Object.entries(THEMES).map(([k, v]) => h("button", { class: "chip", style: `--c:${thColor(k)}`, "aria-pressed": themeSel.has(k), onclick: (e) => {
+  themeSel.has(k) ? themeSel.delete(k) : themeSel.add(k);
+  e.currentTarget.setAttribute("aria-pressed", themeSel.has(k));
+  themeSel.size ? state.set("themes", [...themeSel].join(",")) : state.delete("themes"); save(); renderWall();
+} }, v)));
+$("#wall-sort").value = state.get("wall") ?? "total";
+$("#wall-sort").addEventListener("change", () => { state.set("wall", $("#wall-sort").value); save(); renderWall(); });
+function renderWall() {
+  const k = $("#wall-sort").value;
+  const list = posters.filter((p) => !themeSel.size || themeSel.has(p.theme)).sort((a, b) => b[k] - a[k]);
+  const ids = list.map((p) => p.id);
+  const update = () => {
+    $("#wall").replaceChildren(...list.map((p) => h("button", { "data-poster": p.id, title: `${METRICS[k]} ${Math.round(p[k])}%`, onclick: (e) => { e.stopPropagation(); openPoster(p.id, ids); } },
+      h("img", { src: FULL + p.id + ".webp", alt: p.title, loading: "lazy", width: 900, height: 1125 }), h("div", { class: "m" }, h("i", { style: `width:${p[k]}%;--c:${thColor(p.theme)}` })), h("div", { class: "n" }, h("span", {}, p.id), h("span", {}, `${Math.round(p[k])}`)))));
+    renderScatter(ids);
+  };
+  document.startViewTransition ? document.startViewTransition(update).ready.catch(() => {}) : update();
+}
+const pearson = (xs, ys) => { const n = xs.length, mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n; let sxy = 0, sx = 0, sy = 0; for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sx += (xs[i] - mx) ** 2; sy += (ys[i] - my) ** 2; } return sxy / Math.sqrt(sx * sy); };
+const ranks = (xs) => { const idx = xs.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]), r = Array(xs.length); for (let i = 0; i < idx.length;) { let j = i; while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++; for (let k = i; k <= j; k++) r[idx[k][1]] = (i + j) / 2; i = j + 1; } return r; };
+const spearman = (xs, ys) => pearson(ranks(xs), ranks(ys));
+function axes(svg, W, H, m, xl, yl, { xt = [0, 25, 50, 75, 100], yt = [0, 25, 50, 75, 100], xmax = 100, ymax = 100 } = {}) {
+  const x = (v) => m.l + (v / xmax) * (W - m.l - m.r), y = (v) => H - m.b - (v / ymax) * (H - m.t - m.b);
+  const g = svgEl("g", { class: "axis" });
+  const text = (a, t) => { const el = svgEl("text", { "font-size": 11, ...a }); el.textContent = t; g.append(el); };
+  for (const t of yt) { g.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t) })); text({ x: m.l - 6, y: y(t) + 4, "text-anchor": "end", class: "muted" }, t); }
+  for (const t of xt) text({ x: x(t), y: H - m.b + 16, "text-anchor": "middle", class: "muted" }, t);
+  text({ x: W - m.r, y: H - 4, "text-anchor": "end", "font-size": 12 }, xl);
+  text({ x: m.l - 30, y: m.t - 14, "font-size": 12 }, yl);
+  svg.append(g);
+  return { x, y };
+}
+$("#sc-x").value = state.get("x") ?? "pref"; $("#sc-y").value = state.get("y") ?? "comp";
+for (const id of ["sc-x", "sc-y"]) $(`#${id}`).addEventListener("change", () => { state.set(id.slice(3), $(`#${id}`).value); save(); renderWall(); });
+function renderScatter(ids) {
+  const svg = $("#scatter"), kx = $("#sc-x").value, ky = $("#sc-y").value, list = ids.map((i) => byId[i]);
+  svg.replaceChildren();
+  const { x, y } = axes(svg, 480, 440, { l: 40, r: 12, t: 40, b: 36 }, `${METRICS[kx]} →`, `↑ ${METRICS[ky]}`);
+  // Jitter: comprehension takes only 9 distinct values, so dots would stack.
+  const jit = (p, k) => (k === "comp" ? ((parseInt(p.id.slice(1)) * 37) % 9) - 4 : 0) * 0.6;
+  for (const p of list) {
+    const c = svgEl("circle", { cx: x(p[kx] + jit(p, kx)), cy: y(p[ky] + jit(p, ky)), r: 5, fill: thColor(p.theme), "fill-opacity": 0.8, tabindex: 0, role: "button", "aria-label": `${p.id} ${p.title}` });
+    c.addEventListener("pointerenter", (e) => { tip.replaceChildren(h("img", { src: FULL + p.id + ".webp", alt: "" }), h("b", {}, p.title), h("br"), `${METRICS[kx]} ${p[kx]}% · ${METRICS[ky]} ${p[ky]}%`); tip.classList.add("on"); tip.style.left = `${Math.min(e.clientX + 14, innerWidth - 320)}px`; tip.style.top = `${e.clientY + 14}px`; });
+    c.addEventListener("pointerleave", hideTip);
+    c.addEventListener("click", () => openPoster(p.id, ids));
+    c.addEventListener("keydown", (e) => e.key === "Enter" && openPoster(p.id, ids));
+    svg.append(c);
+  }
+  $("#sc-r").textContent = kx === ky ? "" : `r = ${pearson(list.map((p) => p[kx]), list.map((p) => p[ky])).toFixed(2)} · n = ${list.length}`;
+}
+renderWall();
+
+// ---- ideas explorable ----
+$("#nov-q").textContent = S.nov_q_rho;
+const maxNov = Math.ceil(Math.max(...ideas.map((d) => d.nov)) / 5) * 5 + 1;
+function renderIdeas() {
+  const min = +$("#nov-in").value, svg = $("#ideas-plot");
+  $("#nov-out").value = `${min}%`;
+  svg.replaceChildren();
+  const { x, y } = axes(svg, 520, 400, { l: 40, r: 14, t: 40, b: 36 }, "Embedding novelty (distance to nearest idea) →", "↑ AI-judged quality", { xt: [0, 5, 10, 15, 20, 25], xmax: maxNov });
+  const band = svgEl("rect", { x: 40, y: y(min), width: 466, height: y(0) - y(min), fill: "var(--red-soft)", opacity: 0.5 }); svg.append(band);
+  for (const d of ideas) svg.append(svgEl("circle", { cx: x(d.nov), cy: y(d.q + ((d.nov * 100) % 3) - 1), r: d.label ? 6 : 3.2, fill: d.label ? "var(--red)" : d.q >= min ? "var(--blue)" : "var(--muted)", opacity: d.label ? 1 : d.q >= min ? 0.75 : 0.18 }));
+  ideas.filter((d) => d.label).sort((a, b) => a.nov - b.nov).forEach((d, i) => { svg.append(svgEl("line", { x1: x(d.nov), x2: x(d.nov), y1: y(d.q) - 6, y2: y(d.q) - 22 - i * 16, stroke: "var(--red)" })); const t = svgEl("text", { x: x(d.nov) + 4, y: y(d.q) - 26 - i * 16, "font-size": 11, "text-anchor": "end", fill: "var(--red)", stroke: "var(--card)", "stroke-width": 4, "paint-order": "stroke" }); t.textContent = d.label.length > 40 ? "“…drown in a spiral inside the kitchen sink”" : d.label; svg.append(t); });
+  const kept = ideas.filter((d) => d.q >= min), r = spearman(kept.map((d) => d.nov), kept.map((d) => d.o));
+  $("#nov-n").textContent = kept.length;
+  $("#nov-r").textContent = `ρ = ${r >= 0 ? "+" : "−"}${Math.abs(r).toFixed(2)}`;
+  $("#nov-r").className = `big-r ${r < 0.05 ? "neg" : "pos"}`;
+  $("#nov-msg").textContent = min === 0 ? "With every pitch included, novelty tells you nothing about originality. Try raising the floor to 50%." : r > 0.15 ? `Above ${min}% quality, novelty starts to agree with the judges, modestly. ${kept.length} pitches remain.` : "Still noise. Keep raising the floor.";
+}
+$("#nov-in").value = state.get("min") ?? "0";
+$("#nov-in").addEventListener("input", () => { state.set("min", $("#nov-in").value); save(); renderIdeas(); });
+renderIdeas();
+
+// ---- the spike: rejected pitches already quoted in the analysis (students' own figures, unverified) ----
+const SPIKE = [
+  ["The housework gap shrinks after 60", "Older men who do housework spend more time on it than working-age men (100 vs 86 min/day), while older women spend less (227 vs 305).", "An age-dependent reversal", 95],
+  ["The hierarchy inside a joint family", "Across 11,193 joint households … the daughter-in-law does 7h 42m/day of unpaid care & housework … nearly double her mother-in-law … and 11× her husband.", "Compare roles inside one household", 92],
+  ["She starts first and stops last", "At 5:30 a.m., 32% of married rural women are already working, against 11% of men. At 7 p.m. it's 71% against 34%.", "Chart the clock, not the total", 92],
+  ["Village youth don't scroll less; fewer scroll", "Rural youth who do use mass media spend almost as long as city youth: 116 minutes vs 126.", "Separate participation from intensity", 92],
+  ["Retirement changes who gets paid, not who works", "After 60, Indian women and men work almost the same hours, but men are paid for most of theirs and women are not.", "Same total, different mix", 90],
+  ["The uncounted economy has two halves", "Rural men and women spend almost equal time producing goods for their own household (women 33 vs men 29 min/day), but women do 7.8x as much housework and care.", "Split a broad category", 92],
+  ["Housework inequality is universal; education inequality isn't", "At 15-17, girls do more unpaid work than boys in all 18 states … But girls study less than boys in 9 states and more in 9.", "Test consistency across places", 90],
+  ["Her Sunday looks like her Monday", "Employed women's paid work falls on Sunday (317→246 min), yet their unpaid work rises (271→290).", "Use the day of the week", 88],
+  ["The second shift is misnamed", "For 3 in 4 women, there is no paid 'first shift' to add housework to.", "Challenge the question's framing", 85],
+  ["Fetching doesn't replace other chores", "The fetching doesn't replace their other chores; they do more cooking and cleaning than other women, not less.", "Look at the whole time budget", 85],
+];
+$("#spike-cards").append(...SPIKE.map(([t, q, tech, s], i) => h("article", { class: "card", style: `--r:${((i * 7) % 5) - 2}deg` }, h("h3", {}, t), h("q", {}, q), h("div", { class: "tech" }, h("span", {}, "Trick: ", h("b", {}, tech)), h("span", { title: "AI judges' quality score" }, `${s}% judged`)))));
+
+// ---- audiences ----
+const AUD = {
+  "Journalists": ["Hunt for reversals, invariances and odd denominators: where the least frequent users are the heaviest, or a national pattern flips by state.", "Keep a searchable backlog of spiked pitches. A story rejected in one meeting isn't dead.", "Pitch a declarative finding, not a research question. “Who owns India's evenings?” scored 0 for comprehension; its poster never answered it."],
+  "Editors": ["Have everyone rate pitches privately before discussion, then compare those ratings with the team's decision.", "Don't confuse a polished prototype with a better idea. Preparation won pitches; it didn't always win on merit.", "Budget time to argue about what to make. The 18-minute room finished 4th."],
+  "Students": ["Arrive with two things: an evidence-backed finding and a reason your team should choose it.", "Show up and vote. A silent teammate sank more newsrooms than any disagreement.", "Make something visible early; iterate only when you have a reason."],
+  "Instructors": ["Score discovery, selection, development and verification separately: the person with the best idea, the one who spotted it and the one who improved it may differ.", "Reward Reviewers for what changed because of their critique, not for filling in fields.", "Add a liveness rule: let active members proceed after a timeout."],
+  "AI builders": ["Unanimity across agents is a single point of failure. Add liveness checks and fallback roles.", "Separate generation, blind evaluation and selection. Don't let the most verbose agent set the plan.", "Filter for substance before measuring novelty, or your novelty score will reward nonsense."],
+};
+let aud = state.get("aud") ?? "Journalists";
+function renderAud() {
+  $("#aud-tabs").replaceChildren(...Object.keys(AUD).map((k) => h("button", { role: "tab", "aria-selected": k === aud, "aria-controls": "aud-panel", tabindex: k === aud ? 0 : -1, onclick: () => { aud = k; state.set("aud", k); save(); renderAud(); } }, k)));
+  $("#aud-panel").replaceChildren(h("ul", {}, ...AUD[aud].map((t) => h("li", {}, t))));
+}
+$("#aud-tabs").addEventListener("keydown", (e) => {
+  const keys = Object.keys(AUD), i = keys.indexOf(aud);
+  if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  aud = keys[(i + (e.key === "ArrowRight" ? 1 : keys.length - 1)) % keys.length]; state.set("aud", aud); save(); renderAud();
+  /** @type {HTMLElement} */ ($("#aud-tabs [aria-selected=true]")).focus();
+});
+renderAud();
+
+if (state.get("poster") && byId[state.get("poster")]) openPoster(state.get("poster"));
+</script>
+</body>
+</html>

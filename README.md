@@ -6,6 +6,8 @@ Website: [sanand0.github.io/datastories/](https://sanand0.github.io/datastories/
 
 ## Stories
 
+- [The Stories Nobody Told — 228 AI-era newsrooms, 45 minutes each](time-use-charts/). 228 student newsrooms, armed with AI, had 45 minutes to turn India's Time Use Survey into a data poster. Making it was easy. Choosing what to make, and getting everyone to show up, was not.
+  [![Screenshot of The Stories Nobody Told](time-use-charts/screenshot.webp)](time-use-charts/)
 - [When 60 floors beat 102 — The vertical paradox](building-height/). An atlas of 4,121 tall buildings shows how height and floor count diverge, with 270 Park Avenue standing 42 m taller than the Empire State Building despite having 42 fewer floors.
   [![Screenshot of When 60 floors beat 102](building-height/screenshot.webp)](building-height/)
 - [Do embassies follow the money?](embassy-gdp/). 186 countries, embassies sent abroad vs. GDP (2023), revealing which countries punch above or below the global diplomatic pattern.

@@ -1,6 +1,25 @@
 {
   "stories": [
     {
+      "id": "time-use-charts",
+      "title": "The Stories Nobody Told — 228 AI-era newsrooms, 45 minutes each",
+      "description": "228 student newsrooms, armed with AI, had 45 minutes to turn India's Time Use Survey into a data poster. Making it was easy. Choosing what to make, and getting everyone to show up, was not.",
+      "summary": "When AI makes production nearly free, newsroom quality hinges on showing up and choosing well: silent members sank teams, persuasion beat pitch quality, and embedding-based novelty rewarded nonsense until weak ideas were filtered out.",
+      "keywords": [
+        "ai-assisted newsrooms",
+        "editorial decision making",
+        "india time use survey",
+        "peer preference voting",
+        "semantic novelty metrics",
+        "student collaboration",
+        "data posters"
+      ],
+      "link": "time-use-charts/",
+      "screenshot": "time-use-charts/screenshot.webp",
+      "date": "2026-12-03",
+      "folder": "time-use-charts"
+    },
+    {
       "id": "building-height",
       "title": "When 60 floors beat 102 — The vertical paradox",
       "description": "An atlas of 4,121 tall buildings shows how height and floor count diverge, with 270 Park Avenue standing 42 m taller than the Empire State Building despite having 42 fewer floors.",
